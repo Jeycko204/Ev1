@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ subcategoria.nombre }} - Secreto Heladería{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:categoria_detail' subcategoria.categoria.id %}">{{ subcategoria.categoria.nombre }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ subcategoria.nombre }}</li>
+    </ol>
+</nav>
+
+<!-- Header de la Subcategoría -->
+<div class="row mb-5">
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold text-primary">{{ subcategoria.nombre }}</h1>
+        <p class="lead">{{ subcategoria.descripcion }}</p>
+        <p class="text-muted">
+            <i class="fas fa-tag"></i> Categoría: {{ subcategoria.categoria.nombre }}
+        </p>
+    </div>
+    <div class="col-md-4 text-center">
+        {% if subcategoria.get_imagen_display %}
+            <img src="{{ subcategoria.get_imagen_display.url }}" class="img-fluid img-categoria" alt="{{ subcategoria.nombre }}" style="max-height: 200px;">
+        {% else %}
+            <div class="image-placeholder rounded" style="height: 200px;">
+                <i class="fas fa-ice-cream"></i>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Productos -->
+<section>
+    <h2 class="text-center mb-4">Productos de {{ subcategoria.nombre }}</h2>
+    <div class="row g-4">
+        {% for producto in productos %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-ice-cream fa-3x text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text">{{ producto.descripcion|truncatewords:15 }}</p>
+                    {% if producto.precio %}
+                        <p class="card-text">
+                            <strong class="precio-clp">${{ producto.precio|floatformat:0 }}</strong>
+                        </p>
+                    {% endif %}
+                    <a href="{% url 'catalogo:producto_detail' producto.id %}" class="btn btn-primary">
+                        Ver Detalle
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                No hay productos disponibles para {{ subcategoria.nombre }} por el momento.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Botones de Navegación -->
+<div class="text-center mt-5">
+    <a href="{% url 'catalogo:categoria_detail' subcategoria.categoria.id %}" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left"></i> Volver a {{ subcategoria.categoria.nombre }}
+    </a>
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-outline-primary">
+        <i class="fas fa-home"></i> Ir al Inicio
+    </a>
+</div>
+{% endblock %}

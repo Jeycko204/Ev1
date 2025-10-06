@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ categoria.nombre }} - Secreto Heladería{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ categoria.nombre }}</li>
+    </ol>
+</nav>
+
+<!-- Header de la Categoría -->
+<div class="row mb-5">
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold text-primary">{{ categoria.nombre }}</h1>
+        <p class="lead">{{ categoria.descripcion }}</p>
+    </div>
+    <div class="col-md-4 text-center">
+        {% if categoria.get_imagen_display %}
+            <img src="{{ categoria.get_imagen_display.url }}" class="img-fluid img-categoria" alt="{{ categoria.nombre }}" style="max-height: 200px;">
+        {% else %}
+            <div class="image-placeholder rounded" style="height: 200px;">
+                <i class="fas fa-ice-cream"></i>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Subcategorías -->
+<section>
+    <h2 class="text-center mb-4">Nuestros {{ categoria.nombre }}</h2>
+    <div class="row g-4">
+        {% for subcategoria in subcategorias %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                {% if subcategoria.get_imagen_display %}
+                    <img src="{{ subcategoria.get_imagen_display.url }}" class="card-img-top img-categoria" alt="{{ subcategoria.nombre }}" style="height: 200px;">
+                {% else %}
+                    <div class="card-img-top image-placeholder" style="height: 200px;">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ subcategoria.nombre }}</h5>
+                    <p class="card-text">{{ subcategoria.descripcion|truncatewords:20 }}</p>
+                    <a href="{% url 'catalogo:subcategoria_detail' subcategoria.id %}" class="btn btn-primary">
+                        Ver Productos
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                No hay subcategorías disponibles para {{ categoria.nombre }} por el momento.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Botón de Volver -->
+<div class="text-center mt-5">
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Volver al Inicio
+    </a>
+</div>
+{% endblock %}

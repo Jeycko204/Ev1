@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Sobre Nosotros - Secreto Heladería{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sobre Nosotros</li>
+    </ol>
+</nav>
+
+<!-- Header -->
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary">Sobre Secreto Heladería</h1>
+    <p class="lead">Conoce nuestra historia, misión y valores</p>
+</div>
+
+{% if info_empresa %}
+<!-- Historia -->
+<section class="mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary mb-4">
+                <i class="fas fa-history"></i> Nuestra Historia
+            </h2>
+            <p class="lead">{{ info_empresa.historia }}</p>
+        </div>
+        <div class="col-md-6 text-center">
+            <i class="fas fa-store fa-5x text-primary"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Misión y Visión -->
+<section class="mb-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-bullseye"></i> Nuestra Misión</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ info_empresa.mision }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-eye"></i> Nuestra Visión</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ info_empresa.vision }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Valores -->
+<section class="mb-5">
+    <div class="card border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0"><i class="fas fa-heart"></i> Nuestros Valores</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-text">{{ info_empresa.valores }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Información de Contacto -->
+<section class="mb-5">
+    <div class="card border-info">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0"><i class="fas fa-info-circle"></i> Información de Contacto</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-map-marker-alt text-primary"></i> Dirección</h5>
+                    <p>{{ info_empresa.direccion }}</p>
+                    
+                    <h5><i class="fas fa-phone text-primary"></i> Teléfono</h5>
+                    <p>{{ info_empresa.telefono }}</p>
+                    
+                    <h5><i class="fas fa-envelope text-primary"></i> Email</h5>
+                    <p>{{ info_empresa.email }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-clock text-primary"></i> Horario de Atención</h5>
+                    <p>{{ info_empresa.horario_atencion }}</p>
+                    
+                    <h5><i class="fas fa-share-alt text-primary"></i> Redes Sociales</h5>
+                    <div class="social-links">
+                        {% if info_empresa.facebook %}
+                        <a href="{{ info_empresa.facebook }}" class="btn btn-outline-primary me-2" target="_blank">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        {% endif %}
+                        
+                        {% if info_empresa.instagram %}
+                        <a href="{{ info_empresa.instagram }}" class="btn btn-outline-danger me-2" target="_blank">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        {% endif %}
+                        
+                        {% if info_empresa.twitter %}
+                        <a href="{{ info_empresa.twitter }}" class="btn btn-outline-info" target="_blank">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% else %}
+<!-- Mensaje si no hay información -->
+<div class="alert alert-info text-center">
+    <i class="fas fa-info-circle fa-3x mb-3"></i>
+    <h4>Información en Desarrollo</h4>
+    <p>La información sobre nuestra empresa está siendo preparada. Pronto podrás conocer más sobre Secreto Heladería.</p>
+</div>
+{% endif %}
+
+<!-- Botón de Volver -->
+<div class="text-center mt-5">
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-primary">
+        <i class="fas fa-home"></i> Volver al Inicio
+    </a>
+</div>
+{% endblock %}

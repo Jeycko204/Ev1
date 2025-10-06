@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Secreto Heladería{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:categoria_detail' producto.subcategoria.categoria.id %}">{{ producto.subcategoria.categoria.nombre }}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:subcategoria_detail' producto.subcategoria.id %}">{{ producto.subcategoria.nombre }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ producto.nombre }}</li>
+    </ol>
+</nav>
+
+<!-- Detalle del Producto -->
+<div class="row">
+    <!-- Imagen del Producto -->
+    <div class="col-md-6 mb-4">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="img-fluid rounded shadow" alt="{{ producto.nombre }}">
+        {% else %}
+            <div class="bg-light rounded shadow d-flex align-items-center justify-content-center" style="height: 400px;">
+                <i class="fas fa-ice-cream fa-5x text-muted"></i>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Información del Producto -->
+    <div class="col-md-6">
+        <h1 class="display-6 fw-bold text-primary mb-3">{{ producto.nombre }}</h1>
+        
+        <div class="mb-4">
+            <span class="badge bg-secondary me-2">{{ producto.subcategoria.categoria.nombre }}</span>
+            <span class="badge bg-info">{{ producto.subcategoria.nombre }}</span>
+        </div>
+        
+        <p class="lead mb-4">{{ producto.descripcion }}</p>
+        
+        {% if producto.precio %}
+        <div class="mb-4">
+            <h3 class="precio-clp">${{ producto.precio|floatformat:0 }}</h3>
+        </div>
+        {% endif %}
+        
+        <!-- Ingredientes -->
+        <div class="mb-4">
+            <h5><i class="fas fa-list-ul text-primary"></i> Ingredientes Principales</h5>
+            <p class="text-muted">{{ producto.ingredientes }}</p>
+        </div>
+        
+        <!-- Tiempos -->
+        <div class="row mb-4">
+            {% if producto.tiempo_preparacion %}
+            <div class="col-6">
+                <h6><i class="fas fa-clock text-primary"></i> Tiempo de Preparación</h6>
+                <p class="text-muted">{{ producto.tiempo_preparacion }}</p>
+            </div>
+            {% endif %}
+            
+            {% if producto.tiempo_conservacion %}
+            <div class="col-6">
+                <h6><i class="fas fa-snowflake text-primary"></i> Tiempo de Conservación</h6>
+                <p class="text-muted">{{ producto.tiempo_conservacion }}</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Estado del Producto -->
+        <div class="mb-4">
+            {% if producto.disponible %}
+                <span class="badge bg-success fs-6">
+                    <i class="fas fa-check"></i> Disponible
+                </span>
+            {% else %}
+                <span class="badge bg-danger fs-6">
+                    <i class="fas fa-times"></i> No Disponible
+                </span>
+            {% endif %}
+            
+            {% if producto.destacado %}
+                <span class="badge bg-warning text-dark fs-6 ms-2">
+                    <i class="fas fa-star"></i> Destacado
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Información Adicional -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Información Adicional</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Fecha de Creación:</strong> {{ producto.fecha_creacion|date:"d/m/Y" }}</p>
+                        <p><strong>Categoría:</strong> {{ producto.subcategoria.categoria.nombre }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Subcategoría:</strong> {{ producto.subcategoria.nombre }}</p>
+                        <p><strong>ID del Producto:</strong> #{{ producto.id }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Botones de Navegación -->
+<div class="text-center mt-5">
+    <a href="{% url 'catalogo:subcategoria_detail' producto.subcategoria.id %}" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left"></i> Volver a {{ producto.subcategoria.nombre }}
+    </a>
+    <a href="{% url 'catalogo:categoria_detail' producto.subcategoria.categoria.id %}" class="btn btn-outline-primary me-3">
+        <i class="fas fa-tag"></i> Ver {{ producto.subcategoria.categoria.nombre }}
+    </a>
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-primary">
+        <i class="fas fa-home"></i> Ir al Inicio
+    </a>
+</div>
+{% endblock %}

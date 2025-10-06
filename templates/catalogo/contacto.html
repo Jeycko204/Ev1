@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto - Secreto Heladería{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contacto</li>
+    </ol>
+</nav>
+
+<!-- Header -->
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary">Contáctanos</h1>
+    <p class="lead">Estamos aquí para atenderte. ¡Visítanos o contáctanos!</p>
+</div>
+
+{% if info_empresa %}
+<!-- Información de Contacto -->
+<section class="mb-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ info_empresa.direccion }}</p>
+                    <div class="text-center mt-3">
+                        <i class="fas fa-store fa-3x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-clock"></i> Horario de Atención</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ info_empresa.horario_atencion }}</p>
+                    <div class="text-center mt-3">
+                        <i class="fas fa-clock fa-3x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detalles de Contacto -->
+<section class="mb-5">
+    <div class="card border-info">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0"><i class="fas fa-address-book"></i> Información de Contacto</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-item">
+                        <i class="fas fa-phone fa-3x text-primary mb-3"></i>
+                        <h5>Teléfono</h5>
+                        <p class="lead">{{ info_empresa.telefono }}</p>
+                        <a href="tel:{{ info_empresa.telefono }}" class="btn btn-outline-primary">
+                            <i class="fas fa-phone"></i> Llamar
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope fa-3x text-success mb-3"></i>
+                        <h5>Email</h5>
+                        <p class="lead">{{ info_empresa.email }}</p>
+                        <a href="mailto:{{ info_empresa.email }}" class="btn btn-outline-success">
+                            <i class="fas fa-envelope"></i> Enviar Email
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marked-alt fa-3x text-warning mb-3"></i>
+                        <h5>Dirección</h5>
+                        <p class="lead">{{ info_empresa.direccion }}</p>
+                        <a href="#" class="btn btn-outline-warning">
+                            <i class="fas fa-map"></i> Ver en Mapa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Redes Sociales -->
+{% if info_empresa.facebook or info_empresa.instagram or info_empresa.twitter %}
+<section class="mb-5">
+    <div class="card border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0"><i class="fas fa-share-alt"></i> Síguenos en Redes Sociales</h3>
+        </div>
+        <div class="card-body text-center">
+            <p class="lead mb-4">Mantente al día con nuestras novedades y promociones</p>
+            <div class="social-buttons">
+                {% if info_empresa.facebook %}
+                <a href="{{ info_empresa.facebook }}" class="btn btn-primary btn-lg me-3 mb-2" target="_blank">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                {% endif %}
+                
+                {% if info_empresa.instagram %}
+                <a href="{{ info_empresa.instagram }}" class="btn btn-danger btn-lg me-3 mb-2" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                {% endif %}
+                
+                {% if info_empresa.twitter %}
+                <a href="{{ info_empresa.twitter }}" class="btn btn-info btn-lg mb-2" target="_blank">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Mapa (placeholder) -->
+<section class="mb-5">
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            <h3 class="mb-0"><i class="fas fa-map"></i> Ubicación en el Mapa</h3>
+        </div>
+        <div class="card-body">
+            <div class="bg-light text-center py-5">
+                <i class="fas fa-map-marked-alt fa-5x text-muted mb-3"></i>
+                <p class="lead">Mapa de ubicación en desarrollo</p>
+                <p class="text-muted">Pronto podrás ver nuestra ubicación exacta en el mapa</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% else %}
+<!-- Mensaje si no hay información -->
+<div class="alert alert-info text-center">
+    <i class="fas fa-info-circle fa-3x mb-3"></i>
+    <h4>Información de Contacto en Desarrollo</h4>
+    <p>La información de contacto está siendo preparada. Pronto podrás contactarnos directamente.</p>
+</div>
+{% endif %}
+
+<!-- Botón de Volver -->
+<div class="text-center mt-5">
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-primary">
+        <i class="fas fa-home"></i> Volver al Inicio
+    </a>
+</div>
+{% endblock %}
